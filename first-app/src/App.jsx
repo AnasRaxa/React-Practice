@@ -1,51 +1,36 @@
-import React,{ useState} from "react";
-
-
+import React, { useState } from 'react'
+import PopupComponents from "./components/PopupComponent"
 
 const App = () => {
 
- 
-   const [user, setUser] = useState({
-    name:"",
-    age: ""
-   })
+    const [inputVal, setInputVal] = useState("")
+    const [copied, setCopied] = useState(false)
 
 
-   function handleChange(e){
-    const {name,value} = e.target
-    setUser((prevUser)=> {
-      return {...prevUser, [name]:value}
-    })
-   }
+    function handleCopy(){
+      navigator.clipboard.writeText(inputVal).then(()=>{
+        setCopied(true)
+
+        setTimeout(()=> setCopied(false), 5000)
+      })
+    }
 
 
-  return <div>
+
+  return (
     
-    <label>
-      Name: 
-      <input type="text" name="name" value={user.name} onChange={handleChange} placeholder="Enter Name...."/>
-    </label>
-    <label>
-      Name: 
-      <input type="text" name="age" value={user.age} onChange={handleChange} placeholder="Enter Age...."/>
-    </label>
+      <div>
 
-
-    <h1>User</h1>
-    <p>Name: {user.name}</p>
-    <p>Age: {user.age}</p>
-
-
-  </div>
-
-  
-};
+          <input type="text" value={inputVal} onChange={(e)=> setInputVal(e.target.value)}/>
+          <button onClick={handleCopy}>Copy</button>
 
 
 
+        <PopupComponents copied={copied}/>
 
+      </div>
 
+  )
+}
 
-
-
-export default App;
+export default App
