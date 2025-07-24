@@ -4,20 +4,29 @@ import React,{useState} from "react";
 
 const App = () => {
 
-  const [user, setUser] = useState({name:"A", age: 20})
+ 
+  const [users, setUsers] = useState([
+    {name:"A", age: 20},
+    {name:"B", age: 21},
+    {name:"C", age: 22},
+    {name:"D", age: 23},
+  ])
 
 
-    function changeName(n){
-      setUser({...user, name:n})
-    }
+  function changeUser(nm, newAge){
+    setUsers(users.map(user=> user.name === nm ? {...user, age: newAge} : user))
+  }
+
 
   return <div>
 
-  <h1>Name: {user.name} </h1>
-  <h1>Age: {user.age}</h1>
+    {
+      users.map(({name,age})=>(
+        <li key={Math.random()}>Name: {name}     Age: {age}</li>
+      ))
+    }
 
-  <button onClick={()=> changeName("B")}>changeName</button>
-    
+    <button onClick={()=> changeUser("B",30)}>Change User</button>
 
   </div>
 
