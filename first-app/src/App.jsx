@@ -4,28 +4,20 @@ import React,{useState} from "react";
 
 const App = () => {
 
-  const [numbers, setNumbers] = useState([1,2,3,4,5])
+  const [user, setUser] = useState({name:"A", age: 20})
 
-  function addNumber(num){
-    setNumbers([...numbers,num])
-  }
-  function removeNumber(num){
-    setNumbers([...numbers.filter(n=> n!=num)])
-  }
-  function updateNumber(oldNum, newNum){
-    setNumbers(numbers.map(num => num===oldNum ? newNum : num))
-  }
 
+    function changeName(n){
+      setUser({...user, name:n})
+    }
 
   return <div>
 
-    {
-      numbers.map(num => <li key={Math.random()}>{num}</li>)
-    }
+  <h1>Name: {user.name} </h1>
+  <h1>Age: {user.age}</h1>
 
-    <button onClick={()=> addNumber(6)}>Add Number</button>
-    <button onClick={()=> removeNumber(6)}>Remove Number</button>
-    <button onClick={()=> updateNumber(6,7)}>Update Number</button>
+  <button onClick={()=> changeName("B")}>changeName</button>
+    
 
   </div>
 
