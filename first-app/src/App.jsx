@@ -1,19 +1,8 @@
-import React, { useState } from 'react'
-import PopupComponents from "./components/PopupComponent"
+import Switch from "./components/Switch"
 
 const App = () => {
 
-    const [inputVal, setInputVal] = useState("")
-    const [copied, setCopied] = useState(false)
 
-
-    function handleCopy(){
-      navigator.clipboard.writeText(inputVal).then(()=>{
-        setCopied(true)
-
-        setTimeout(()=> setCopied(false), 5000)
-      })
-    }
 
 
 
@@ -21,12 +10,7 @@ const App = () => {
     
       <div>
 
-          <input type="text" value={inputVal} onChange={(e)=> setInputVal(e.target.value)}/>
-          <button onClick={handleCopy}>Copy</button>
-
-
-
-        <PopupComponents copied={copied}/>
+          <Switch/>
 
       </div>
 
