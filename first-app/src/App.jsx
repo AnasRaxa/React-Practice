@@ -1,33 +1,36 @@
-import React,{useState} from "react";
+import React,{useEffect, useState} from "react";
 
 
 
 const App = () => {
 
- 
-  const [users, setUsers] = useState([
-    {name:"A", age: 20},
-    {name:"B", age: 21},
-    {name:"C", age: 22},
-    {name:"D", age: 23},
-  ])
+ const [name, setName] = useState(()=>{
+    const savedName = localStorage.getItem("name")
+    return savedName? JSON.parse(savedName) : "A"
+ })
 
 
-  function changeUser(nm, newAge){
-    setUsers(users.map(user=> user.name === nm ? {...user, age: newAge} : user))
-  }
+ useEffect(()=>{
+  localStorage.setItem("name",name)
+ },[name])
+
+ const changeName = (e)=>{
+  setName(e.target.value)
+ }
+
+ const clearName = ()=>{
+  setName("")
+ }
+  
 
 
   return <div>
 
-    {
-      users.map(({name,age})=>(
-        <li key={Math.random()}>Name: {name}     Age: {age}</li>
-      ))
-    }
+  <h1>Name: {name}</h1>
 
-    <button onClick={()=> changeUser("B",30)}>Change User</button>
-
+  <input type="text" value={name} onChange={changeName} placeholder="Enter your name" />
+  <button onClick={clearName}>clear name</button>
+    
   </div>
 
   
