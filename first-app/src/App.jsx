@@ -1,48 +1,50 @@
-import { useEffect, useState } from "react"
+import React, { useRef, useState } from 'react'
 import "./style.css"
-import axios from "axios"
-
-
 
 const App = () => {
 
-    const [items, setItems] = useState([])
+  const [todos, setTodos] = useState([])
+  const inputRef = useRef()
 
-    useEffect(()=>{
 
-        axios.get("https://www.themealdb.com/api/json/v1/1/filter.php?c=Seafood").then((res)=>{
-          
-            setItems(res.data.meals)
-        }).catch((err)=>{
-          console.log(err);
-        })
 
-    },[])
-
-      
-
-    const itemsList = items.map(({strMeal,strMealThumb,idMeal})=>{
-      return (
-         <section className="card">
-            <img src={strMealThumb} alt={strMeal} />
-            <section className="content">
-                <p>{strMeal}</p>
-                <p>#{idMeal}</p>
-            </section>
-        </section>
-      )
+  const handleSubmit = ()=>{
+    setTodos( todo => {
+      return todo.concat({
+        text: inputRef.current.value,
+        id: Math.random()
+      })
     })
 
+    
+  }
 
+  const removeTodo = (id) =>{
+    setTodos(todo =>  todo.filter(td => td.id != id))
+  }
 
   return (
-    
-      <div className="items-container">
-          {itemsList}
-      </div>
+    <div className="container">
+      <input
+        type="text"
+        ref={inputRef}
+        placeholder="New Todo"
+      />
 
+      <button onClick={handleSubmit}>Submit</button>
 
-  )
+      <ul className="todos-list">
+        {todos.map(({ text, id }) => (
+          <li key={id} className="todo">
+            <span>{text}</span>
+            <button className="close" onClick={() => removeTodo(id)}>
+              X
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
 }
 
 export default App
