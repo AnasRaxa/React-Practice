@@ -1,7 +1,14 @@
+import Button from "./components/Button"
 
 const App = () => {
+
+  function handleClick(){
+    alert("clicked")
+  }
   return (
-    <div>App</div>
+    <div>
+      <Button disabled={false} label="btn" handleClick={handleClick}/>
+    </div>
   )
 }
 
