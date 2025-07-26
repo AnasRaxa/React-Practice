@@ -1,23 +1,45 @@
-
-import {UserProvider} from "./components/UserProvider"
-import Profile from "./components/Profile"
-import UpdateProfile from "./components/UpdateProfile"
-
+import { useEffect, useState } from "react"
+import "./style.css"
+import axios from "axios"
 
 
 
 const App = () => {
 
-    
+    const [items, setItems] = useState([])
+
+    useEffect(()=>{
+
+        axios.get("https://www.themealdb.com/api/json/v1/1/filter.php?c=Seafood").then((res)=>{
+          
+            setItems(res.data.meals)
+        }).catch((err)=>{
+          console.log(err);
+        })
+
+    },[])
+
+      
+
+    const itemsList = items.map(({strMeal,strMealThumb,idMeal})=>{
+      return (
+         <section className="card">
+            <img src={strMealThumb} alt={strMeal} />
+            <section className="content">
+                <p>{strMeal}</p>
+                <p>#{idMeal}</p>
+            </section>
+        </section>
+      )
+    })
 
 
 
   return (
     
-      <UserProvider>
-          <Profile/>
-          <UpdateProfile/>
-      </UserProvider>
+      <div className="items-container">
+          {itemsList}
+      </div>
 
 
   )
