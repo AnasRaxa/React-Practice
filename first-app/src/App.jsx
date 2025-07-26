@@ -1,49 +1,59 @@
-import React, { useRef, useState } from 'react'
+import React, { useState } from 'react'
 import "./style.css"
 
 const App = () => {
 
-  const [todos, setTodos] = useState([])
-  const inputRef = useRef()
+  const [inputvalue, setinputvalue] = useState("")
 
 
 
-  const handleSubmit = ()=>{
-    setTodos( todo => {
-      return todo.concat({
-        text: inputRef.current.value,
-        id: Math.random()
-      })
-    })
-
-    
+  function display(value) {
+    setinputvalue(inputvalue + value);
   }
 
-  const removeTodo = (id) =>{
-    setTodos(todo =>  todo.filter(td => td.id != id))
+  function calculate() {
+    var answers = eval(inputvalue);
+    setinputvalue(answers);
   }
 
-  return (
-    <div className="container">
-      <input
-        type="text"
-        ref={inputRef}
-        placeholder="New Todo"
-      />
+  function clear() {
+    setinputvalue("");
+  }
 
-      <button onClick={handleSubmit}>Submit</button>
 
-      <ul className="todos-list">
-        {todos.map(({ text, id }) => (
-          <li key={id} className="todo">
-            <span>{text}</span>
-            <button className="close" onClick={() => removeTodo(id)}>
-              X
-            </button>
-          </li>
-        ))}
-      </ul>
-    </div>
+
+
+
+
+  
+   return (
+    <form class="calculator" name="calc">
+      <input type="text" class="value" value={inputvalue} />
+      <span class="num clear" onClick={() => clear()}>
+        c
+      </span>
+      <span onClick={() => display("/")}>/</span>
+      <span onClick={() => display("*")}>*</span>
+      <span onClick={() => display("7")}>7</span>
+      <span onClick={() => display("8")}>8</span>
+      <span onClick={() => display("9")}>9</span>
+      <span onClick={() => display("-")}>-</span>
+      <span onClick={() => display("4")}>4</span>
+      <span onClick={() => display("5")}>5</span>
+      <span onClick={() => display("6")}>6</span>
+      <span className="plus" onClick={() => display("+")}>
+        +
+      </span>
+      <span onClick={() => display("1")}>1</span>
+      <span onClick={() => display("2")}>2</span>
+      <span onClick={() => display("3")}>3</span>
+      <span onClick={() => display("0")}>0</span>
+      <span onClick={() => display("00")}>00</span>
+      <span onClick={() => display(".")}>.</span>
+      <span class="num equal" onClick={() => calculate()}>
+        =
+      </span>
+    </form>
   );
 }
 
