@@ -1,40 +1,24 @@
-import { useEffect, useState } from "react"
+
+import {UserProvider} from "./components/UserProvider"
+import Profile from "./components/Profile"
+import UpdateProfile from "./components/UpdateProfile"
+
+
 
 
 const App = () => {
 
-    const [data, setData] = useState([])
-
-    useEffect(()=>{
-        const getData = async ()=>{
-        
-            const res = await fetch("https://jsonplaceholder.typicode.com/posts")
-            const fetchedData = await res.json()
-
-            if(fetchedData){
-              setData(fetchedData)
-            }
-
-        }
-
-       getData()
-    }, [])
+    
 
 
 
   return (
     
-      data.length > 0 ? (
-        <ul>
-              {data.map(item => (
-                <li key={item.id}>
-                  {item.title}
-                </li>
-              ))}
-          </ul>
-      ):(
-        <div>Loading</div>
-      )
+      <UserProvider>
+          <Profile/>
+          <UpdateProfile/>
+      </UserProvider>
+
 
   )
 }
