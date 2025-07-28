@@ -1,104 +1,107 @@
-import { createContext, useEffect, useReducer, useState } from "react"
-import { NewTodoForm } from "./NewTodoForm"
-import "./styles.css"
-import { TodoFilterForm } from "./TodoFilterForm"
-import { TodoList } from "./TodoList"
+import React, { createContext, useEffect, useReducer, useState } from "react";
+import TodoForm from "./TodoForm";
+import TodoList from "./TodoList";
+import FilterTodo from "./FilterTodo";
 
-const LOCAL_STORAGE_KEY = "TODOS"
-const ACTIONS = {
-  ADD: "ADD",
-  UPDATE: "UPDATE",
-  TOGGLE: "TOGGLE",
-  DELETE: "DELETE",
-}
+export const LOCAL_STORAGE_KEY = "todos";
 
-function reducer(todos, { type, payload }) {
-  switch (type) {
-    case ACTIONS.ADD:
+export const todoContext = createContext();
+
+const reducer = (todos, action) => {
+  switch (action.type) {
+    case "ADD_TODO":
       return [
         ...todos,
-        { name: payload.name, completed: false, id: crypto.randomUUID() },
-      ]
-    case ACTIONS.TOGGLE:
-      return todos.map(todo => {
-        if (todo.id === payload.id) {
-          return { ...todo, completed: payload.completed }
-        }
+        {
+          id: Date.now(),
+          text: action.payload.text,
+          completed: false,
+        },
+      ];
+    case "REMOVE_TODO":
+      return todos.filter((todo) => todo.id != action.payload.id);
+    case "TOGGLE_TODO":
+      return todos.map((todo) =>
+        todo.id === action.payload.id
+          ? { ...todo, completed: !todo.completed }
+          : todo
+      );
+    case "EDIT_TODO":
+      return todos.map((todo) =>
+        todo.id === action.payload.id
+          ? { ...todo, text: action.payload.text }
+          : todo
+      );
 
-        return todo
-      })
-    case ACTIONS.DELETE:
-      return todos.filter(todo => todo.id !== payload.id)
-    case ACTIONS.UPDATE:
-      return todos.map(todo => {
-        if (todo.id === payload.id) {
-          return { ...todo, name: payload.name }
-        }
-
-        return todo
-      })
     default:
-      throw new Error(`No action found for ${type}.`)
+      throw new Error("No todo find")
   }
-}
+};
 
-export const TodoContext = createContext()
+const App = () => {
 
-function App() {
-  const [filterName, setFilterName] = useState("")
-  const [hideCompletedFilter, setHideCompletedFilter] = useState(false)
+  const [searchText, setSearchText] = useState("");
+  const [hideCompleted, setHideCompleted] = useState(false)
+
+
+
   const [todos, dispatch] = useReducer(reducer, [], initialValue => {
-    const value = localStorage.getItem(LOCAL_STORAGE_KEY)
-    if (value == null) return initialValue
+    const fetchedTodods = localStorage.getItem(LOCAL_STORAGE_KEY);
 
-    return JSON.parse(value)
-  })
+    if(fetchedTodods == null) return initialValue
 
-  const filteredTodos = todos.filter(todo => {
-    if (hideCompletedFilter && todo.completed) return false
-    return todo.name.includes(filterName)
-  })
+    
+
+    return JSON.parse(fetchedTodods);
+  });
 
   useEffect(() => {
-    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(todos))
-  }, [todos])
+    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(todos));
+  }, [todos]);
 
-  function addNewTodo(name) {
-    dispatch({ type: ACTIONS.ADD, payload: { name } })
+  function addTodo(text) {
+
+    
+    dispatch({type : "ADD_TODO", payload: {
+      text,
+    }});
   }
 
-  function toggleTodo(todoId, completed) {
-    dispatch({ type: ACTIONS.TOGGLE, payload: { id: todoId, completed } })
+  function removeTodo(id) {
+    dispatch({ type : "REMOVE_TODO", payload :{
+      id,
+    }});
   }
 
-  function updateTodoName(id, name) {
-    dispatch({ type: ACTIONS.UPDATE, payload: { id, name } })
+  function toggleTodo(id) {
+    dispatch({type: "TOGGLE_TODO", payload: {
+      id,
+    }});
   }
 
-  function deleteTodo(todoId) {
-    dispatch({ type: ACTIONS.DELETE, payload: { id: todoId } })
+  function editTodo(id, text) {
+    dispatch({type: "EDIT_TODO",payload: {
+      id,
+      text,
+    }});
   }
+
+
+
+
+  const filteredTodos = todos.filter( todo =>{
+    if(todo.completed && hideCompleted) return false
+
+    return todo.text.toLowerCase().includes(searchText.toLowerCase())
+  })
 
   return (
-    <TodoContext.Provider
-      value={{
-        todos: filteredTodos,
-        addNewTodo,
-        toggleTodo,
-        updateTodoName,
-        deleteTodo,
-      }}
-    >
-      <TodoFilterForm
-        name={filterName}
-        setName={setFilterName}
-        hideCompleted={hideCompletedFilter}
-        setHideCompleted={setHideCompletedFilter}
-      />
-      <TodoList />
-      <NewTodoForm />
-    </TodoContext.Provider>
-  )
-}
+    <todoContext.Provider value={{todos:filteredTodos, addTodo, editTodo, removeTodo, toggleTodo }}>
+      <FilterTodo name={searchText} setName={setSearchText} hideCompleted={hideCompleted} setHideCompleted={setHideCompleted}/>
+      <TodoForm />
+      <TodoList/>
+    </todoContext.Provider>
+  );
+};
 
-export default App
+export default App;

@@ -1,20 +1,14 @@
-export function TodoFilterForm({
-  name,
-  setName,
-  hideCompleted,
-  setHideCompleted,
-}) {
+import React from 'react'
+
+const FilterTodo = ({name, setName, hideCompleted, setHideCompleted}) => {
   return (
-    <div className="filter-form">
-      <div className="filter-form-group">
-        <label htmlFor="name">Name</label>
-        <input
+    <div>
+      <input
           type="text"
           id="name"
           value={name}
           onChange={e => setName(e.target.value)}
-        />
-      </div>
+      />
       <label>
         <input
           type="checkbox"
@@ -26,3 +20,5 @@ export function TodoFilterForm({
     </div>
   )
 }
+
+export default FilterTodo

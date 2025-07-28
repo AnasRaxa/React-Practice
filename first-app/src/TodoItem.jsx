@@ -1,46 +1,49 @@
-import { useContext, useRef, useState } from "react"
-import { TodoContext } from "./App"
+import React, { useContext, useRef, useState } from 'react'
+import { todoContext } from './App'
+const TodoItem = ({id,completed,text}) => {
 
-export function TodoItem({ id, name, completed }) {
-  const { toggleTodo, deleteTodo, updateTodoName } = useContext(TodoContext)
-  const [isEditing, setIsEditing] = useState(false)
-  const nameRef = useRef()
+      const {toggleTodo, removeTodo, editTodo} = useContext(todoContext)
 
-  function handleSubmit(e) {
-    e.preventDefault()
+      const [isEdit, setIsEdit] = useState(false)
+      const editInput = useRef()
 
-    if (nameRef.current.value === "") return
 
-    updateTodoName(id, nameRef.current.value)
-    setIsEditing(false)
-  }
+      function handleSubmit(e){
+        e.preventDefault()
+        editTodo(id, editInput.current.value)
+        setIsEdit(false)
+      }
 
   return (
-    <li className="list-item">
-      {isEditing ? (
-        <form onSubmit={handleSubmit}>
-          <input autoFocus type="text" defaultValue={name} ref={nameRef} />
-          <button data-button-edit>Save</button>
-        </form>
-      ) : (
-        <>
-          <label className="list-item-label">
-            <input
-              checked={completed}
-              type="checkbox"
-              data-list-item-checkbox
-              onChange={e => toggleTodo(id, e.target.checked)}
-            />
-            <span data-list-item-text>{name}</span>
-          </label>
-          <button data-button-edit onClick={() => setIsEditing(true)}>
-            Edit
-          </button>
-          <button onClick={() => deleteTodo(id)} data-button-delete>
-            Delete
-          </button>
-        </>
-      )}
-    </li>
+    <div>
+            {
+              isEdit ? (
+
+                <form onSubmit={handleSubmit}>
+                    <input autoFocus type="text" defaultValue={text} ref={editInput} />
+                    <button data-button-edit>Save</button>
+                </form>
+                
+              ): (
+
+                <>
+                
+                <input
+                  checked={completed}
+                  type="checkbox"
+                  onChange={e => toggleTodo(id)}
+                />
+                <span>{text}</span>
+                <button onClick={e => removeTodo(id)}>Remove</button>
+                <button onClick={e => setIsEdit(true)}>Edit</button>
+
+                </>
+              )
+            }
+
+            
+    </div>
   )
 }
+
+export default TodoItem

@@ -1,15 +1,16 @@
-import { useContext } from "react"
-import { TodoContext } from "./App"
-import { TodoItem } from "./TodoItem"
+import React, { useContext } from 'react'
+import { todoContext } from './App'
+import TodoItem from './TodoItem'
 
-export function TodoList() {
-  const { todos } = useContext(TodoContext)
-
+const TodoList = () => {
+      const {todos} = useContext(todoContext)
   return (
-    <ul id="list">
-      {todos.map(todo => {
-        return <TodoItem key={todo.id} {...todo} />
-      })}
-    </ul>
+    <div>{
+            todos.map((todo) => (
+                  <TodoItem key={todo.id} {...todo} />
+            ))
+      }</div>
   )
 }
+
+export default TodoList
